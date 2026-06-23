@@ -1,0 +1,809 @@
+/* ============================================
+   RESET & VARIABLES
+   ============================================ */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gold-gradient: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+  --success-gradient: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --transition-smooth: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   BODY & BACKGROUND
+   ============================================ */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+  background: #0a0a1a;
+}
+
+/* Background dynamique avec animation */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse at 10% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(247, 151, 30, 0.05) 0%, transparent 70%);
+  animation: backgroundShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes backgroundShift {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.1) rotate(3deg); }
+}
+
+/* Particules flottantes */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,0.4), transparent),
+    radial-gradient(2px 2px at 80% 80%, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 10% 90%, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 90% 10%, rgba(255,255,255,0.2), transparent);
+  background-size: 300px 300px;
+  animation: particleFloat 30s linear infinite;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-300px); }
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+h1 {
+  margin-bottom: 28px;
+  font-size: 2.6rem;
+  font-weight: 800;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 3px;
+  position: relative;
+  text-transform: uppercase;
+  filter: drop-shadow(0 2px 20px rgba(247, 151, 30, 0.15));
+}
+
+h1::after {
+  content: '✦';
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  -webkit-text-fill-color: initial;
+  color: #ffd200;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.3; transform: translateY(-50%) scale(0.8); }
+}
+
+/* ============================================
+   STATS BAR
+   ============================================ */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Lueur animée sur la barre de stats */
+.stats::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.03), transparent, rgba(255,255,255,0.03), transparent);
+  animation: rotateGlow 10s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.stat {
+  font-size: 1.05rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat .icon {
+  font-size: 1.3rem;
+}
+
+.stat .value {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+button {
+  position: relative;
+  background: var(--gold-gradient);
+  color: #1a1a2e;
+  border: none;
+  padding: 12px 28px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);
+  box-shadow: 0 4px 20px rgba(247, 151, 30, 0.25);
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Effet de brillance sur les boutons */
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  z-index: 0;
+}
+
+button:hover::before {
+  transform: translateX(100%);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 35px rgba(247, 151, 30, 0.4);
+}
+
+button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+button > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouton secondaire */
+button.secondary {
+  background: var(--glass-bg);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: none;
+}
+
+button.secondary:hover {
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   BOARD
+   ============================================ */
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+  aspect-ratio: 1 / 1;
+  perspective: 1200px;
+  cursor: pointer;
+  transition: transform 0.3s var(--transition-smooth);
+}
+
+.card:hover:not(.flipped):not(.matched) {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Faces */
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.6rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  user-select: none;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Face avant - motif carte */
+.card-front {
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1), transparent 60%),
+    linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  box-shadow: 
+    0 4px 24px rgba(102, 126, 234, 0.3),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+}
+
+/* Motif de fond pour les cartes */
+.card-front::after {
+  content: '♠';
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.06;
+  color: #fff;
+  transform: rotate(-15deg);
+}
+
+/* Effet de brillance sur les cartes */
+.card-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card:hover .card-front {
+  box-shadow: 
+    0 8px 40px rgba(102, 126, 234, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.15);
+}
+
+/* Face arrière - design premium */
+.card-back {
+  background: 
+    radial-gradient(circle at 70% 30%, rgba(255,255,255,0.95), #f0f0f0);
+  color: #1a1a2e;
+  transform: rotateY(180deg);
+  box-shadow: 
+    0 8px 32px rgba(0,0,0,0.2),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  border: 2px solid rgba(255,255,255,0.5);
+  font-size: 3rem;
+}
+
+/* ============================================
+   CARD STATES
+   ============================================ */
+
+/* Matché */
+.card.matched .card-back {
+  background: 
+    radial-gradient(circle at 70% 30%, rgba(86, 171, 47, 0.95), #56ab2f);
+  color: #fff;
+  box-shadow: 
+    0 8px 32px rgba(86, 171, 47, 0.4),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  border-color: rgba(255,255,255,0.3);
+  animation: matchPulse 0.8s var(--transition-smooth);
+}
+
+@keyframes matchPulse {
+  0% { transform: rotateY(180deg) scale(1); }
+  30% { transform: rotateY(180deg) scale(1.12); }
+  60% { transform: rotateY(180deg) scale(0.95); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Étoiles de victoire pour les cartes matchées */
+.card.matched .card-back::after {
+  content: '✨';
+  position: absolute;
+  font-size: 1.2rem;
+  animation: starBurst 0.8s var(--transition-smooth);
+}
+
+@keyframes starBurst {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+  100% { opacity: 0; transform: scale(1) rotate(360deg); }
+}
+
+/* Erreur */
+.card.error .card-inner {
+  animation: shake 0.5s var(--transition-smooth);
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotateY(0deg) translateX(0); }
+  20% { transform: rotateY(0deg) translateX(-8px); }
+  40% { transform: rotateY(0deg) translateX(8px); }
+  60% { transform: rotateY(0deg) translateX(-5px); }
+  80% { transform: rotateY(0deg) translateX(5px); }
+}
+
+.card.error .card-front {
+  border-color: #ff4757;
+  box-shadow: 0 0 30px rgba(255, 71, 87, 0.4);
+}
+
+/* ============================================
+   OVERLAY
+   ============================================ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================
+   MODAL
+   ============================================ */
+.modal {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  color: #fff;
+  padding: 48px 56px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  max-width: 92%;
+  width: 480px;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+  animation: modalPop 0.6s var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de lumière sur la modal */
+.modal::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 0%, rgba(247, 151, 30, 0.05), transparent 60%);
+  pointer-events: none;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal .emoji-big {
+  font-size: 4rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.modal h2 {
+  margin-bottom: 8px;
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modal p {
+  font-size: 1.05rem;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.modal .stats-final {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 24px 0 28px;
+  padding: 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.modal .stats-final span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal .stats-final .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.modal .stats-final .value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffd200;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal .stats-final .value.time {
+  color: #64f0ff;
+}
+
+.modal .stats-final .value.moves {
+  color: #ff7eb3;
+}
+
+.modal .btn-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   CONFETTI (optionnel)
+   ============================================ */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+  h1::after {
+    right: -35px;
+    font-size: 1.2rem;
+  }
+
+  .stats {
+    padding: 14px 18px;
+    gap: 8px;
+  }
+  .stat {
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+  .stat .value {
+    padding: 0 10px;
+  }
+
+  .board {
+    gap: 10px;
+  }
+
+  .card-front,
+  .card-back {
+    font-size: 2rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .modal {
+    padding: 32px 24px;
+  }
+  .modal h2 {
+    font-size: 1.6rem;
+  }
+  .modal .stats-final {
+    gap: 20px;
+    padding: 16px;
+  }
+  .modal .stats-final .value {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 400px) {
+  body {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    letter-spacing: 1px;
+  }
+  h1::after {
+    display: none;
+  }
+
+  .board {
+    gap: 8px;
+  }
+  .card-front,
+  .card-back {
+    font-size: 1.6rem;
+    border-radius: 8px;
+  }
+
+  button {
+    padding: 10px 18px;
+    font-size: 0.75rem;
+  }
+
+  .modal {
+    padding: 24px 16px;
+  }
+  .modal .stats-final {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.text-gradient {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-gold {
+  box-shadow: 0 0 40px rgba(247, 151, 30, 0.15);
+}
+
+/* Support des préférences de réduction de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+JAVASCRIPT 
+
+
+const SYMBOLS = ['🍎','🍌','🍇','🍓','🍒','🥝','🍍','🥥'];
+
+const boardEl = document.getElementById('board');
+const movesEl = document.getElementById('moves');
+const timerEl = document.getElementById('timer');
+const restartBtn = document.getElementById('restart');
+const overlay = document.getElementById('overlay');
+const finalMoves = document.getElementById('finalMoves');
+const finalTime = document.getElementById('finalTime');
+const playAgainBtn = document.getElementById('playAgain');
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matchedPairs = 0;
+let timerInterval = null;
+let seconds = 0;
+let timerStarted = false;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startTimer() {
+  timerStarted = true;
+  timerInterval = setInterval(() => {
+    seconds++;
+    timerEl.textContent = seconds;
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function createBoard() {
+  boardEl.innerHTML = '';
+  const deck = shuffle([...SYMBOLS, ...SYMBOLS]);
+
+  deck.forEach(symbol => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.symbol = symbol;
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">?</div>
+        <div class="card-back">${symbol}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => flipCard(card));
+    boardEl.appendChild(card);
+  });
+}
+
+function flipCard(card) {
+  if (lockBoard || card === firstCard || card.classList.contains('matched') || card.classList.contains('flipped')) return;
+
+  if (!timerStarted) startTimer();
+
+  card.classList.add('flipped');
+
+  if (!firstCard) {
+    firstCard = card;
+    return;
+  }
+
+  secondCard = card;
+  moves++;
+  movesEl.textContent = moves;
+  checkMatch();
+}
+
+function checkMatch() {
+  const match = firstCard.dataset.symbol === secondCard.dataset.symbol;
+  if (match) {
+    firstCard.classList.add('matched');
+    secondCard.classList.add('matched');
+    matchedPairs++;
+    resetTurn();
+    if (matchedPairs === SYMBOLS.length) endGame();
+  } else {
+    lockBoard = true;
+    setTimeout(() => {
+      firstCard.classList.remove('flipped');
+      secondCard.classList.remove('flipped');
+      resetTurn();
+    }, 900);
+  }
+}
+
+function resetTurn() {
+  [firstCard, secondCard, lockBoard] = [null, null, false];
+}
+
+function endGame() {
+  stopTimer();
+  finalMoves.textContent = moves;
+  finalTime.textContent = seconds;
+  setTimeout(() => overlay.classList.remove('hidden'), 400);
+}
+
+function restart() {
+  stopTimer();
+  firstCard = secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matchedPairs = 0;
+  seconds = 0;
+  timerStarted = false;
+  movesEl.textContent = 0;
+  timerEl.textContent = 0;
+  overlay.classList.add('hidden');
+  createBoard();
+}
+
+restartBtn.addEventListener('click', restart);
+playAgainBtn.addEventListener('click', restart);
+
+createBoard();

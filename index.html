@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Match </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Golden Match</h1>
+
+    <div class="stats">
+      <div class="stat">Coups : <span id="moves">0</span></div>
+      <div class="stat">Temps : <span id="timer">0</span> s</div>
+      <button id="restart">Recommencer</button>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="overlay hidden" id="overlay">
+      <div class="modal">
+        <h2>Bravo !</h2>
+        <p>Vous avez gagné en <span id="finalMoves">0</span> coups et <span id="finalTime">0</span> secondes.</p>
+        <button id="playAgain">Rejouer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
